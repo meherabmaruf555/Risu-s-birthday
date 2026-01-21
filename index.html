@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #1b0033, #000);
+  overflow-x: hidden;
+  color: white;
+}
+
+/* Stars background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("https://i.imgur.com/7b1pL5g.png");
+  opacity: 0.15;
+  animation: moveStars 60s linear infinite;
+}
+
+@keyframes moveStars {
+  from {background-position: 0 0;}
+  to {background-position: 10000px 10000px;}
+}
+
+/* Glass Card */
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 40px;
+  box-shadow: 0 0 40px rgba(255,0,255,0.3);
+  text-align: center;
+}
+
+/* Title */
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  background: linear-gradient(90deg, #ff00ff, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 10px #ff00ff;}
+  to {text-shadow: 0 0 30px #00ffff;}
+}
+
+p {
+  margin: 20px 0;
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+/* Slideshow */
+.slideshow {
+  margin: 30px auto;
+  width: 100%;
+  max-width: 500px;
+  height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0,255,255,0.4);
+}
+
+.slideshow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.slideshow img.active {
+  display: block;
+  animation: fade 2s;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* Buttons */
+.controls {
+  margin-top: 20px;
+}
+
+button {
+  background: linear-gradient(90deg, #ff00ff, #00ffff);
+  border: none;
+  color: black;
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* Footer */
+footer {
+  margin-top: 30px;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>Happy Birthday<br>My Love <br>💖<u>RISU</u>💖</h1>
+    <p>
+      I don't know when I fall in love with you🥰.
+      But now, You are my universe, my happiness, my forever.  
+      On your special day, I just want you to know how deeply I love you ✨and wish you to be with me for the rest of my life.🫶
+    </p>
+
+    <div class="slideshow">
+      <img src="images/1.jpg" class="active">
+      <img src="images/2.jpg">
+      <img src="images/3.jpg">
+      <img src="images/4.jpg">
+    </div>
+
+    <div class="controls">
+      <button onclick="prev()">⟨ Prev</button>
+      <button onclick="toggleMusic()">🎵 Music</button>
+      <button onclick="next()">Next ⟩</button>
+    </div>
+
+    <footer>
+      Made by your MEHU with ❤️ just for you
+    </footer>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let index = 0;
+const images = document.querySelectorAll(".slideshow img");
+const music = document.getElementById("music");
+
+function show(i) {
+  images.forEach(img => img.classList.remove("active"));
+  images[i].classList.add("active");
+}
+
+function next() {
+  index = (index + 1) % images.length;
+  show(index);
+}
+
+function prev() {
+  index = (index - 1 + images.length) % images.length;
+  show(index);
+}
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+
+/* Auto slideshow */
+setInterval(next, 5000);
+</script>
+
+</body>
+</html>
+
